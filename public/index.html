@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TaskPay: tasks and rewards</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-nav="home"><span class="brand-mark">T</span> TaskPay</a>
+    <nav>
+      <button class="text-btn" data-nav="home">Home</button>
+      <button class="text-btn" data-nav="login">Sign in</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page hero-wrap">
+      <div class="hero">
+        <div class="eyebrow">SIMPLE TASKS. CLEAR REWARDS.</div>
+        <h1>Complete tasks.<br><span>Get rewarded.</span></h1>
+        <p class="hero-copy">A simple place to view available tasks, submit your work and track approved rewards. Invite friends and earn 10% commission on their approved tasks.</p>
+        <div class="hero-actions">
+          <button class="primary" data-nav="register">Create account</button>
+          <button class="secondary" data-nav="login">Sign in</button>
+        </div>
+        <div class="trust-row">
+          <span>✓ Personal dashboard</span><span>✓ Task review</span><span>✓ Referral rewards</span><span>✓ Payment tracking</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-top"><span>YOUR ACTIVITY</span><span class="live-dot">● Preview</span></div>
+        <div class="stat-large">₦0.00</div><div class="muted">Available balance</div>
+        <div class="mini-stats"><div><b>0</b><small>Tasks done</small></div><div><b>0</b><small>Pending</small></div></div>
+        <div class="progress-line"><i></i></div><small class="muted">Your progress appears here after login.</small>
+      </div>
+    </section>
+
+    <section id="register" class="page auth-page hidden">
+      <div class="auth-card">
+        <div class="eyebrow">GET STARTED</div><h2>Create your account</h2>
+        <p class="muted">Choose a username that is not already taken. Optional referral code earns your inviter 10% on your approved tasks.</p>
+        <form id="registerForm">
+          <label>Username<input id="regUsername" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="e.g. john_tasks"></label>
+          <label>Email address<input id="regEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>Password<input id="regPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters"></label>
+          <label>Referral code <span class="optional-tag">(optional)</span><input id="regReferral" placeholder="e.g. TP-AB12CD" maxlength="20"></label>
+          <button class="primary full">Create account</button>
+        </form>
+        <p class="form-foot">Already registered? <a href="#" data-nav="login">Sign in</a></p><div id="registerMsg" class="message"></div>
+      </div>
+    </section>
+
+    <section id="login" class="page auth-page hidden">
+      <div class="auth-card">
+        <div class="eyebrow">WELCOME BACK</div><h2>Sign in</h2>
+        <p class="muted">Sign in to view your tasks, submissions and earnings. Administrators sign in here too.</p>
+        <form id="loginForm">
+          <label>Username<input id="loginUsername" required autocomplete="username"></label>
+          <label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+          <button class="primary full">Sign in</button>
+        </form>
+        <p class="form-foot">New here? <a href="#" data-nav="register">Create an account</a></p><div id="loginMsg" class="message"></div>
+      </div>
+    </section>
+
+    <section id="userDashboard" class="page hidden">
+      <div class="dashboard-head"><div><div class="eyebrow">USER WORKSPACE</div><h2>Welcome, <span id="welcomeName">User</span></h2><p class="muted">Your tasks, submissions, referrals and payment progress.</p></div><button class="secondary" data-action="logout">Log out</button></div>
+      <div class="stats-grid">
+        <div class="stat-card"><small>Available balance</small><strong id="userBalance">₦0.00</strong></div>
+        <div class="stat-card"><small>Tasks submitted</small><strong id="userSubmitted">0</strong></div>
+        <div class="stat-card"><small>Awaiting review</small><strong id="userPending">0</strong></div>
+        <div class="stat-card"><small>Referral earnings</small><strong id="userReferralEarnings">₦0.00</strong></div>
+      </div>
+      <nav class="user-category-nav" aria-label="Dashboard categories">
+        <button type="button" data-action="scrollSection" data-target="userDashboard" class="active">Overview</button>
+        <button type="button" data-action="scrollSection" data-target="availableTasks">Available tasks</button>
+        <button type="button" data-action="scrollSection" data-target="selectedTaskPanel">Selected task</button>
+        <button type="button" data-action="scrollSection" data-target="mySubmissionsPanel">Task history</button>
+        <button type="button" data-action="scrollSection" data-target="withdrawalPanel">Withdrawals</button>
+        <button type="button" data-action="scrollSection" data-target="referralsPanel">Referrals</button>
+        <button type="button" data-action="scrollSection" data-target="paymentDetailsPanel">Bank details</button>
+      </nav>
+      <div id="paymentRequiredNotice" class="notice warning hidden"><strong>Payment setup required.</strong> Add and save your bank account details before you can choose or perform a task.<button class="action-btn" type="button" data-action="scrollBank">Set up payment method</button></div>
+
+      <div class="panel referral-panel" id="referralsPanel">
+        <div class="panel-title"><h3>Your referral code</h3><span class="pill">Earn 10% commission</span></div>
+        <div class="referral-box"><div><div class="referral-code" id="userReferralCode">—</div><p class="muted small">Share this code. When someone registers with it and gets tasks approved, you earn 10% of their reward.</p></div><div class="referral-stats"><div><b id="referralCount">0</b><small>People referred</small></div><div><b id="referralEarningsDisplay">₦0.00</b><small>Total earned</small></div></div></div>
+        <button class="secondary" type="button" id="copyReferralBtn" data-action="copyReferral">Copy code</button>
+      </div>
+
+      <div class="content-grid">
+        <div class="panel" id="availableTasks">
+          <div class="panel-title"><h3>Available tasks</h3><span class="pill">Choose one task</span></div>
+          <div class="task-filter-row"><div class="filter-bar"><input type="search" id="taskSearch" placeholder="Search tasks..." data-render="user"></div><select id="taskCategoryFilter" aria-label="Filter tasks by category" data-render="user"><option value="all">All categories</option><option value="Social Media">Social Media</option><option value="Mobile Apps">Mobile Apps</option><option value="Writing">Writing</option><option value="Marketing">Marketing</option><option value="Other">Other</option></select></div>
+          <div id="taskList"></div>
+        </div>
+        <div class="panel" id="selectedTaskPanel">
+          <h3>Your selected task</h3><div id="activeTaskPanel"><p class="muted">Choose an available task to get started.</p></div>
+          <div id="taskActionMsg" class="message" role="status" aria-live="polite"></div>
+          <form id="submitForm" class="hidden">
+            <label>Proof link / completion reference <span class="optional-tag">(if no file is uploaded)</span><input id="evidence" type="url" placeholder="https://... paste your completed-task link"></label>
+            <label>Upload proof screenshot or PDF <span class="optional-tag">(or provide a proof link above)</span><input id="proofFile" type="file" accept="image/*,.pdf,application/pdf"></label>
+            <div id="proofPreview" class="proof-preview hidden"></div>
+            <label>Notes<textarea id="taskNotes" rows="3" placeholder="Optional notes"></textarea></label>
+            <button class="primary full" id="submitTaskBtn" type="submit">Submit completed task to admin</button>
+          </form>
+          <div class="notice">How to complete: open the task instructions, follow them on the task provider's website or app, then return here. Upload a screenshot/PDF or paste a valid proof link and press Submit.</div>
+        </div>
+      </div>
+
+      <div class="content-grid lower-grid">
+        <div class="panel" id="withdrawalPanel">
+          <div class="panel-title"><h3>Withdrawal dashboard</h3><span class="pill">Minimum ₦500 · 10% fee</span></div>
+          <p class="muted small">Request a withdrawal from your available balance. A 10% fee is deducted from the amount you request.</p>
+          <form id="withdrawalForm">
+            <label>Account name<input id="withdrawalName" required placeholder="Name on bank account"></label>
+            <label>Bank name<input id="withdrawalBank" required placeholder="Bank name"></label>
+            <label>Account number<input id="withdrawalAccount" required inputmode="numeric" maxlength="10" minlength="10" pattern="[0-9]{10}" placeholder="10-digit account number"></label>
+            <label>Withdrawal amount (₦)<input id="withdrawalAmount" type="number" min="500" step="0.01" required placeholder="Minimum 500"></label>
+            <div id="withdrawalFeePreview" class="notice small" aria-live="polite"></div><button class="primary full">Request withdrawal</button>
+          </form><div id="withdrawalMsg" class="message"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><h3>My withdrawals</h3></div>
+          <div class="filter-bar"><select id="userWithdrawalFilter" data-render="user"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Successful">Successful</option><option value="Rejected">Rejected</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Requested</th><th>Fee (10%)</th><th>You receive</th><th>Bank details</th><th>Status</th></tr></thead><tbody id="myWithdrawals"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="content-grid lower-grid">
+        <div class="panel" id="mySubmissionsPanel"><div class="panel-title"><h3>Task history & submissions</h3></div><div class="filter-bar"><input type="search" id="userSubSearch" placeholder="Search by task..." data-render="user"><select id="userSubFilter" data-render="user"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></div><div class="table-wrap"><table><thead><tr><th>Task</th><th>Date</th><th>Status</th><th>Reward</th><th>Proof</th></tr></thead><tbody id="mySubmissions"></tbody></table></div></div>
+        <div class="panel" id="paymentDetailsPanel"><h3>Bank details <span class="pill">Optional until withdrawal</span></h3><p class="muted small">You can add or update your bank details here.</p><form id="bankForm"><label>Account name<input id="bankName" required placeholder="Name on bank account"></label><label>Bank name<input id="bank" required placeholder="Your bank"></label><label>Account number<input id="accountNumber" required inputmode="numeric" maxlength="10" minlength="10" pattern="[0-9]{10}" placeholder="10-digit account number"></label><button class="primary full">Save payment method</button></form><div id="bankMsg" class="message"></div><div id="paymentSavedMsg" class="notice hidden">Your payment method is saved.</div></div>
+      </div>
+    </section>
+
+    <section id="adminDashboard" class="page hidden">
+      <div class="dashboard-head"><div><div class="eyebrow">ADMIN CONTROL CENTRE</div><h2>Platform overview</h2><p class="muted">Review users, task submissions, referrals and payout status.</p></div><button class="secondary" data-action="logout">Log out</button></div>
+      <div class="stats-grid"><div class="stat-card"><small>Registered users</small><strong id="adminUsers">0</strong></div><div class="stat-card"><small>Submissions</small><strong id="adminSubmissions">0</strong></div><div class="stat-card"><small>Awaiting approval</small><strong id="adminPending">0</strong></div><div class="stat-card"><small>Approved rewards</small><strong id="adminApproved">₦0.00</strong></div><div class="stat-card"><small>Withdrawal fees earned</small><strong id="adminFees">₦0.00</strong></div></div>
+
+      <div class="panel admin-panel"><div class="panel-title"><h3>Task submissions</h3><span class="pill">All users</span></div><div class="filter-bar"><input type="search" id="adminSubSearch" placeholder="Search user or task..." data-render="admin"><select id="adminSubFilter" data-render="admin"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></div><div class="table-wrap"><table><thead><tr><th>User / email</th><th>Task</th><th>Submitted</th><th>Bank payment details</th><th>Submitted work</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminSubmissionRows"></tbody></table></div></div>
+
+      <div class="panel admin-panel"><div class="panel-title"><h3>Post a new task</h3><span class="pill">Admin only</span></div><form id="adminTaskForm" class="task-create-form"><label>Task title<input id="newTaskTitle" required maxlength="100" placeholder="e.g. Complete a product feedback survey"></label><label>Task description<textarea id="newTaskDescription" rows="3" required maxlength="500" placeholder="Explain what users need to do"></textarea></label><label>Reward amount (₦)<input id="newTaskReward" type="number" min="1" step="1" required placeholder="e.g. 1500"></label><button class="primary">Publish task</button></form><div id="adminTaskMsg" class="message"></div></div>
+
+      <div class="panel admin-panel"><div class="panel-title"><h3>Manage tasks</h3><span class="pill">Published tasks</span></div><div class="filter-bar"><input type="search" id="adminTaskSearch" placeholder="Search tasks..." data-render="admin"><select id="adminTaskFilter" data-render="admin"><option value="all">All</option><option value="open">Open</option><option value="paused">Paused</option><option value="completed">Completed</option></select></div><div class="table-wrap"><table><thead><tr><th>Task</th><th>Reward</th><th>Availability</th><th>Action</th></tr></thead><tbody id="adminTaskRows"></tbody></table></div></div>
+
+      <div class="panel admin-panel"><div class="panel-title"><h3>Withdrawal requests</h3><span class="pill">Send the amount shown, then click Done</span></div><div class="filter-bar"><input type="search" id="adminWdSearch" placeholder="Search user..." data-render="admin"><select id="adminWdFilter" data-render="admin"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Successful">Successful</option><option value="Rejected">Rejected</option></select></div><div class="table-wrap"><table><thead><tr><th>User / email</th><th>Requested</th><th>Amount to send</th><th>Withdrawal bank details</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminWithdrawalRows"></tbody></table></div></div>
+
+      <div class="panel admin-panel"><div class="panel-title"><h3>Users</h3><span class="pill" id="adminUserCountPill">0 users</span></div><div class="filter-bar"><input type="search" id="adminUserSearch" placeholder="Search username or email..." data-render="admin"></div><div class="table-wrap"><table><thead><tr><th>Username</th><th>Email</th><th>Joined</th><th>Referral code</th><th>Referred by</th><th>Account name</th><th>Bank</th><th>Account number</th></tr></thead><tbody id="adminUserRows"></tbody></table></div></div>
+
+      <div id="submissionModal" class="submission-modal hidden" role="dialog" aria-modal="true" aria-labelledby="submissionModalTitle"><div class="submission-modal-card"><div class="panel-title"><h3 id="submissionModalTitle">Submitted task</h3><button class="secondary" type="button" data-action="closeSubmission">Close</button></div><div id="submissionModalBody"></div></div></div>
+      <div class="notice warning">You are viewing customers' bank details. Use them only to send approved withdrawals, and never share them.</div>
+    </section>
+  </main>
+  <footer>© 2026 TaskPay</footer>
+  <script src="app.js"></script>
+</body>
+</html>
